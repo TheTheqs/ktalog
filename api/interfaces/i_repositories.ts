@@ -1,6 +1,6 @@
-import { VFX } from "../models/vfx";
+import type { VFX } from '../models/vfx.js';
 
-export interface IRepository<T> {
+export interface IRepository<T extends { id: string }> {
     getAll(): Promise<T[]>;
     getById(id: string): Promise<T | null>;
     create(item: T): Promise<T>;

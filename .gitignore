@@ -54,4 +54,4 @@ Desktop.ini
 *.sqlite-wal
 *.sqlite-shm
 *.db
-*.db-journal
+*.db-journalnode
