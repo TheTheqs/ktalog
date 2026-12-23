@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build and compilation
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing and coverage
+coverage/
+.nyc_output/
+
+# Cache
+.cache/
+.vite/
+.eslintcache
+.turbo/
+.parcel-cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-journal
