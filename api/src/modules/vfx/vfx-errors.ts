@@ -15,3 +15,9 @@ export class VFXAlreadyExistsError extends Error {
         super(`VFX already exists: ${path}`);
     }
 }
+
+export class VFXInUseError extends Error {
+    constructor(id: string) {
+        super(`VFX is in use and cannot be deleted: ${id}`);
+    }
+}

@@ -8,4 +8,6 @@ export type CreateVFXDTO = {
     frames: number;
     playSpeed: number;
     sfxPath: string | null;
-}
+};
+
+export type UpdateVFXDTO = CreateVFXDTO;

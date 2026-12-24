@@ -1,6 +1,6 @@
-import type { CreateVFXDTO } from './create-vfx-dto.js';
+import type { CreateVFXDTO, UpdateVFXDTO } from './vfx-dtos.js';
 import { validateCreateVFXDTO as validateDTO } from './vfx-validator.js';
-import { VFXAlreadyExistsError, VFXNotFoundError } from './vfx-errors.js';
+import { VFXAlreadyExistsError, VFXNotFoundError, VFXInUseError } from './vfx-errors.js';
 import type {IVFXRepository} from '../../interfaces/i-repositories.js';
 import type { VFX } from '../../models/vfx.js';
 import { generateId } from '../../services/id-generator.js';
@@ -53,4 +53,37 @@ export async function getUnusedVFX(repo: IVFXRepository): Promise<VFX> {
         throw new VFXNotFoundError('No unused VFX found');
     }
     return vfx;
+}
+
+//UPDATE
+export async function updateVFX(repo: IVFXRepository, id: string, dto: UpdateVFXDTO): Promise<VFX | null> {
+    validateDTO(dto)
+
+    const existingVFX = await repo.getById(id);
+    if (!existingVFX) {
+        throw new VFXNotFoundError(id);
+    }
+
+    if(existingVFX.path !== dto.path && await repo.existsByPath(dto.path)) {
+        throw new VFXAlreadyExistsError(`VFX with path ${dto.path} already exists`);
+    }
+
+    const updatedVFX = { ...existingVFX, ...dto, animationDuration: dto.frames * dto.playSpeed };
+
+    return await repo.update(id, updatedVFX);
+}
+
+//DELETE
+export async function deleteVFX(repo: IVFXRepository, id: string): Promise<boolean> {
+    const existingVFX = await repo.getById(id);
+
+    if (!existingVFX) {
+        throw new VFXNotFoundError(id);
+    }
+
+    if (existingVFX.isInUse) {
+        throw new VFXInUseError(id);
+    }
+
+    return await repo.delete(id);
 }
