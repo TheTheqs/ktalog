@@ -1,7 +1,7 @@
 import type { CreateVFXDTO } from './create-vfx-dto.js';
 import { VFXValidationError } from './vfx-errors.js';
 
-export function validateCreateVFXDTO(dto: CreateVFXDTO): boolean {
+export function validateCreateVFXDTO(dto: CreateVFXDTO): void{
     if (!dto.path || typeof dto.path !== 'string') {
         throw new VFXValidationError('Invalid path');
     }
@@ -29,5 +29,4 @@ export function validateCreateVFXDTO(dto: CreateVFXDTO): boolean {
     if (dto.sfxPath !== null && typeof dto.sfxPath !== 'string') {
         throw new VFXValidationError('Invalid sfxPath');
     }
-    return true;
 }

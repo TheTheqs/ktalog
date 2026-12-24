@@ -3,3 +3,15 @@ export class VFXValidationError extends Error {
         super(message);
     }
 }
+
+export class VFXNotFoundError extends Error {
+    constructor(id: string) {
+        super(`VFX not found: ${id}`);
+    }
+}
+
+export class VFXAlreadyExistsError extends Error {
+    constructor(path: string) {
+        super(`VFX already exists: ${path}`);
+    }
+}
