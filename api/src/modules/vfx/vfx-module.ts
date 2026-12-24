@@ -1,10 +1,12 @@
 import type { CreateVFXDTO } from './create-vfx-dto.js';
 import { validateCreateVFXDTO as validateDTO } from './vfx-validator.js';
-import { VFXAlreadyExistsError } from './vfx-errors.js';
+import { VFXAlreadyExistsError, VFXNotFoundError } from './vfx-errors.js';
 import type {IVFXRepository} from '../../interfaces/i-repositories.js';
 import type { VFX } from '../../models/vfx.js';
 import { generateId } from '../../services/id-generator.js';
 
+
+//CREATE
 export async function createVFX(repo: IVFXRepository, dto: CreateVFXDTO): Promise<VFX> {
 
     validateDTO(dto)
@@ -29,4 +31,26 @@ export async function createVFX(repo: IVFXRepository, dto: CreateVFXDTO): Promis
     }
 
     return await repo.create(vfx);
+}
+
+//READ
+export async function getAllVFX(repo: IVFXRepository): Promise<VFX[]> {
+    return await repo.getAll();
+}
+
+export async function getVFXById(repo: IVFXRepository, id: string): Promise<VFX> {
+    const vfx = await repo.getById(id);
+    if (!vfx) {
+        throw new VFXNotFoundError(id);
+    }
+
+    return vfx;
+}
+
+export async function getUnusedVFX(repo: IVFXRepository): Promise<VFX> {
+    const vfx = await repo.getUnused();
+    if (!vfx) {
+        throw new VFXNotFoundError('No unused VFX found');
+    }
+    return vfx;
 }
