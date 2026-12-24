@@ -2,10 +2,10 @@ export type VFX = {
     id: string;
     path: string;
     name: string;
-    orientarionH: number;
+    orientationH: number;
     orientationV: number;
     frames: number;
     playSpeed: number;
-    sfxPath?: string;
+    sfxPath: string | null;
     isInUse: boolean; 
 }

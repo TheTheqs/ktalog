@@ -54,4 +54,7 @@ Desktop.ini
 *.sqlite-wal
 *.sqlite-shm
 *.db
-*.db-journalnode
+*.db-journal
+
+# Assets
+/api/assets/
