@@ -9,6 +9,8 @@ db.exec(`
         name TEXT NOT NULL,
         orientationH INTEGER NOT NULL,
         orientationV INTEGER NOT NULL,
+        singleTileH INTEGER NOT NULL,
+        singleTileV INTEGER NOT NULL,
         frames INTEGER NOT NULL,
         playSpeed REAL NOT NULL,
         sfxPath TEXT,

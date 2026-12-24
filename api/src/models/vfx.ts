@@ -4,8 +4,11 @@ export type VFX = {
     name: string;
     orientationH: number;
     orientationV: number;
+    singleTileH: number;
+    singleTileV: number;
     frames: number;
     playSpeed: number;
+    animationDuration: number;
     sfxPath: string | null;
     isInUse: boolean; 
 }
