@@ -12,6 +12,6 @@ export interface IVFXRepository extends IRepository<VFX> {
     getUnused(): Promise<VFX | null>;
     existsByPath(path: string): Promise<boolean>;
     getVfxPaths(): Promise<string[]>;
-    getByName(name: string): Promise<VFX | null>;
+    getByName(name: string): Promise<VFX[]>;
     getNextWithoutSFX(): Promise<VFX | null>;
 }

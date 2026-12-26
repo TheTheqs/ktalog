@@ -59,6 +59,18 @@ export async function getVFXPaths(repo: IVFXRepository): Promise<string[]> {
     return await repo.getVfxPaths();
 }
 
+export async function getVFXByName(repo: IVFXRepository, name: string): Promise<VFX[]> {
+    return await repo.getByName(name);
+}
+
+export async function getNextVFXWithoutSFX(repo: IVFXRepository): Promise<VFX> {
+    const vfx = await repo.getNextWithoutSFX();
+    if (!vfx) {
+        throw new VFXNotFoundError('No VFX without SFX found');
+    }
+    return vfx;
+}
+
 //UPDATE
 export async function updateVFX(repo: IVFXRepository, id: string, dto: UpdateVFXDTO): Promise<VFX | null> {
     validateDTO(dto)

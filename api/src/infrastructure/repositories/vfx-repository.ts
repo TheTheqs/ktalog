@@ -63,10 +63,10 @@ export class VFXLiteRepository implements IVFXRepository {
         return row ? this.mapVfx(row) : null;
     }
 
-    async getByName(name: string): Promise<VFX | null> {
+    async getByName(name: string): Promise<VFX[]> {
         const stmt = this.db.prepare('SELECT * FROM vfx WHERE name LIKE ?');
-        const row = stmt.get(`%${name}%`);
-        return row ? this.mapVfx(row) : null;
+        const rows = stmt.all(`%${name}%`);
+        return rows.map(row => this.mapVfx(row));
     }
 
     async getNextWithoutSFX(): Promise<VFX | null> {
