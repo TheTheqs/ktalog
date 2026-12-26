@@ -68,4 +68,10 @@ export class VFXLiteRepository implements IVFXRepository {
         const row = stmt.get(path);
         return row ? (row.total as number) > 0 : false;
     }
+
+    async getVfxPaths(): Promise<string[]> {
+        const stmt = this.db.prepare('SELECT path FROM vfx');
+        const rows = stmt.all();
+        return rows.map(row => row.path as string);
+    }
 }

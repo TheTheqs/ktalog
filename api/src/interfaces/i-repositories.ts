@@ -11,4 +11,5 @@ export interface IRepository<T extends { id: string }> {
 export interface IVFXRepository extends IRepository<VFX> {
     getUnused(): Promise<VFX | null>;
     existsByPath(path: string): Promise<boolean>;
+    getVfxPaths(): Promise<string[]>;
 }

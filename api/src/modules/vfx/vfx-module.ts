@@ -55,6 +55,10 @@ export async function getUnusedVFX(repo: IVFXRepository): Promise<VFX> {
     return vfx;
 }
 
+export async function getVFXPaths(repo: IVFXRepository): Promise<string[]> {
+    return await repo.getVfxPaths();
+}
+
 //UPDATE
 export async function updateVFX(repo: IVFXRepository, id: string, dto: UpdateVFXDTO): Promise<VFX | null> {
     validateDTO(dto)
