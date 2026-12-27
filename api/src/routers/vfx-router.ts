@@ -39,22 +39,6 @@ vfxRouter.get('/', async (req, res) => {
     }
 });
 
-vfxRouter.get('/:id', async (req, res) => {
-    try{
-        const id = req.params.id;
-        const vfx = await getVFXById(container.vfxRepository, id);
-        res.status(200).json(vfx);
-    }
-    catch (error){
-        if(error instanceof VFXNotFoundError){
-            res.status(404).json({ error: error.message });
-        }
-        else{
-            res.status(500).json({ error: 'Internal server error' });
-        }
-    }
-});
-
 vfxRouter.get('/unused', async (req, res) => {
     try{
         const vfx = await getUnusedVFX(container.vfxRepository);
@@ -101,6 +85,23 @@ vfxRouter.get('/without-sfx', async (req, res) =>{
     }
 });
 
+vfxRouter.get('/:id', async (req, res) => {
+    try{
+        const id = req.params.id;
+        const vfx = await getVFXById(container.vfxRepository, id);
+        res.status(200).json(vfx);
+    }
+    catch (error){
+        if(error instanceof VFXNotFoundError){
+            res.status(404).json({ error: error.message });
+        }
+        else{
+            res.status(500).json({ error: 'Internal server error' });
+        }
+    }
+});
+
+// UDATE VFX
 vfxRouter.put('/:id', async (req, res) => {
     try{
         const id = req.params.id;
@@ -124,6 +125,7 @@ vfxRouter.put('/:id', async (req, res) => {
     }
 });
 
+// DELETE VFX
 vfxRouter.delete('/:id', async (req, res) => {
     try {
         const id = req.params.id;
