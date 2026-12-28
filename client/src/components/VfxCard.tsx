@@ -1,7 +1,12 @@
-export function VfxCard() {
+type VfxCardProps = {
+    name: string;
+    frames: number;
+};
+
+export function VfxCard(props: VfxCardProps) {
     return (
     <article>
-        <h2>FireSpell</h2>
-        <p>18 Frames</p>
+        <h2>{props.name}</h2>
+        <p>{props.frames} Frames</p>
     </article>)
 }
