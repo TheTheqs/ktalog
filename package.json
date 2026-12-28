@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsc --rootDir api --outDir api/dist && node api/dist/src/server.js"
+    "server": "tsc --rootDir api --outDir api/dist && node api/dist/src/server.js",
+    "client": "pnpm --dir client run dev"
   },
   "keywords": [],
   "author": "",
