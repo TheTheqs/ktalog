@@ -1,4 +1,4 @@
-import type { CreateVFXDTO, UpdateVFXDTO } from './vfx-dtos.js';
+import type { CreateVFXDTO, UpdateVFXDTO } from '../../../../shared/models/vfx-dtos.js';
 import { validateCreateVFXDTO as validateDTO } from './vfx-validator.js';
 import { VFXAlreadyExistsError, VFXNotFoundError, VFXInUseError } from './vfx-errors.js';
 import type {IVFXRepository} from '../../interfaces/i-repositories.js';

@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { container } from '../interfaces/i-container.js';
+import { vfxRepository } from '../interfaces/i-container.js';
 import { VFXValidationError, VFXAlreadyExistsError, VFXNotFoundError, VFXInUseError } from '../modules/vfx/vfx-errors.js';
 import { createVFX, getAllVFX, getVFXById, getUnusedVFX, getVFXByName, getNextVFXWithoutSFX, updateVFX, deleteVFX  } from '../modules/vfx/vfx-module.js';
-import type { CreateVFXDTO, UpdateVFXDTO } from '../modules/vfx/vfx-dtos.js';
+import type { CreateVFXDTO, UpdateVFXDTO } from '../../../shared/models/vfx-dtos.js';
 
 export const vfxRouter: Router = Router();
 
@@ -10,7 +10,7 @@ export const vfxRouter: Router = Router();
 vfxRouter.post('/', async (req, res) => {
     try {
         const dto: CreateVFXDTO = req.body;
-        const vfx = await createVFX(container.vfxRepository, dto);
+        const vfx = await createVFX(vfxRepository, dto);
         res.status(201).json(vfx);
     }
     catch (error) {
@@ -31,7 +31,7 @@ vfxRouter.post('/', async (req, res) => {
 // GET VFX
 vfxRouter.get('/', async (req, res) => {
     try{
-        const vfxList = await getAllVFX(container.vfxRepository);
+        const vfxList = await getAllVFX(vfxRepository);
         res.status(200).json(vfxList);
     }
     catch (error){
@@ -41,7 +41,7 @@ vfxRouter.get('/', async (req, res) => {
 
 vfxRouter.get('/unused', async (req, res) => {
     try{
-        const vfx = await getUnusedVFX(container.vfxRepository);
+        const vfx = await getUnusedVFX(vfxRepository);
         res.status(200).json(vfx);
     }
     catch (error){
@@ -57,7 +57,7 @@ vfxRouter.get('/unused', async (req, res) => {
 vfxRouter.get('/search/:name', async (req, res) => {
     try {
         const name = req.params.name;
-        const vfxList = await getVFXByName(container.vfxRepository, name);
+        const vfxList = await getVFXByName(vfxRepository, name);
         res.status(200).json(vfxList);
     }
     catch (error){
@@ -72,7 +72,7 @@ vfxRouter.get('/search/:name', async (req, res) => {
 
 vfxRouter.get('/without-sfx', async (req, res) =>{
     try {
-        const vfx = await getNextVFXWithoutSFX(container.vfxRepository);
+        const vfx = await getNextVFXWithoutSFX(vfxRepository);
         res.status(200).json(vfx);
     }
     catch (error){
@@ -88,7 +88,7 @@ vfxRouter.get('/without-sfx', async (req, res) =>{
 vfxRouter.get('/:id', async (req, res) => {
     try{
         const id = req.params.id;
-        const vfx = await getVFXById(container.vfxRepository, id);
+        const vfx = await getVFXById(vfxRepository, id);
         res.status(200).json(vfx);
     }
     catch (error){
@@ -106,7 +106,7 @@ vfxRouter.put('/:id', async (req, res) => {
     try{
         const id = req.params.id;
         const dto: UpdateVFXDTO = req.body;
-        const updatedVFX = await updateVFX(container.vfxRepository, id, dto);
+        const updatedVFX = await updateVFX(vfxRepository, id, dto);
         res.status(200).json(updatedVFX);
     }
     catch (error){
@@ -129,7 +129,7 @@ vfxRouter.put('/:id', async (req, res) => {
 vfxRouter.delete('/:id', async (req, res) => {
     try {
         const id = req.params.id;
-        const deleted = await deleteVFX(container.vfxRepository, id);
+        const deleted = await deleteVFX(vfxRepository, id);
         res.status(200).json({ deleted });
     }
     catch (error) {

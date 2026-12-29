@@ -1,4 +1,4 @@
-import type { CreateVFXDTO } from './vfx-dtos.js';
+import type { CreateVFXDTO } from '../../../../shared/models/vfx-dtos.js';
 import { VFXValidationError } from './vfx-errors.js';
 
 export function validateCreateVFXDTO(dto: CreateVFXDTO): void{

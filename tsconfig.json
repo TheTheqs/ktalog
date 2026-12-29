@@ -41,6 +41,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include": ["api/**/*.ts", "shared/models/vfx.ts"],
+  "include": ["api/**/*.ts", "shared/models/vfx.ts", "shared/models/vfx-dtos.ts"],
   "exclude": ["api/dist", "node_modules"]
 }
