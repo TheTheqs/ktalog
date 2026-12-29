@@ -4,12 +4,13 @@ import type { CreateVFXDTO } from "../../../shared/models/vfx-dtos.js";
 export async function getAllVfx(): Promise<VFX[]> {
     const response = await fetch('/vfx')
 
+    const body = await response.json();
+
     if(!response.ok){
-        throw new Error('Failed to load VFX.')
+        throw new Error(body.error);
     }
 
-    const data: VFX[] = await response.json();
-    return data
+    return body as VFX[];
 }
 
 export async function createVfx( dto: CreateVFXDTO): Promise<VFX> {
@@ -21,10 +22,11 @@ export async function createVfx( dto: CreateVFXDTO): Promise<VFX> {
         body: JSON.stringify(dto)
     });
 
-    if(!response.ok) {
-        throw new Error('Failed to create VFX.')
+    const body = await response.json();
+
+    if (!response.ok) {
+        throw new Error(body.error);
     }
 
-    const data: VFX = await response.json();
-    return data;
+    return body as VFX;
 };

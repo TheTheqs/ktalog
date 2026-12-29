@@ -18,7 +18,11 @@ export function CatalogPage() {
                 const data = await getAllVfx();
                 setVfxList(data);
             } catch (err){
-                console.error(err)
+                if(err instanceof Error){
+                    alert(err.message)
+                } else {
+                    alert('Failed to load VFX.')
+                }
             }
         }
         loadVfx();
