@@ -1,4 +1,4 @@
-import type { VFX } from '../models/vfx.js';
+import type { VFX } from '../../../shared/models/vfx.js';
 
 export interface IRepository<T extends { id: string }> {
     getAll(): Promise<T[]>;

@@ -5,8 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "server": "tsc --rootDir api --outDir api/dist && node api/dist/src/server.js",
-    "client": "pnpm --dir client run dev"
+    "server": "tsc --rootDir . --outDir api/dist && node api/dist/api/src/server.js",
+    "client": "pnpm --dir client run dev",
+    "dev": "concurrently -k \"pnpm run server\" \"pnpm run client\""
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
     "typescript": "^7.1.2"
   },
   "dependencies": {

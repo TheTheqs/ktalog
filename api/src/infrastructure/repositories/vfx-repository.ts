@@ -1,5 +1,5 @@
 import type { IVFXRepository } from '../../interfaces/i-repositories.js';
-import type { VFX } from '../../models/vfx.js';
+import type { VFX } from '../../../../shared/models/vfx.js';
 import { db } from '../../../data/database.js';
 
 export class VFXLiteRepository implements IVFXRepository {

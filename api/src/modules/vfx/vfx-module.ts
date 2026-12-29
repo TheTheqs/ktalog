@@ -2,7 +2,7 @@ import type { CreateVFXDTO, UpdateVFXDTO } from './vfx-dtos.js';
 import { validateCreateVFXDTO as validateDTO } from './vfx-validator.js';
 import { VFXAlreadyExistsError, VFXNotFoundError, VFXInUseError } from './vfx-errors.js';
 import type {IVFXRepository} from '../../interfaces/i-repositories.js';
-import type { VFX } from '../../models/vfx.js';
+import type { VFX } from '../../../../shared/models/vfx.js';
 import { generateId } from '../../services/id-generator.js';
 
 

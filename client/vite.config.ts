@@ -4,4 +4,10 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: {
+      '/vfx': 'http://localhost:3000',
+      '/assets': 'http://localhost:3000'
+    }
+  }
 })
