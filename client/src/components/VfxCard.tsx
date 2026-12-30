@@ -1,12 +1,14 @@
+import type { VFX } from "../../../shared/models/vfx"
+import { VfxPreview } from "./VfxPreview"
+
 type VfxCardProps = {
-    name: string,
-    frames: number
+    vfx: VFX
 }
 
 export function VfxCard(props: VfxCardProps) {
     return (
     <article>
-        <h2>{props.name}</h2>
-        <p>{props.frames} Frames</p>
+        <VfxPreview vfx={props.vfx} />
+        <h2>{props.vfx.name}</h2>
     </article>)
 }

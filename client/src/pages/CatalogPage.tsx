@@ -39,7 +39,7 @@ export function CatalogPage() {
             />
             {filteredList.length === 0 && <p>No VFX found.</p>}
             {filteredList.map(vfx => (
-                <VfxCard key={vfx.id} name={vfx.name} frames={vfx.frames}/>
+                <VfxCard key={vfx.id} vfx={vfx}/>
             ))}
         </main>
     );
